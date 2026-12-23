@@ -20,6 +20,6 @@ Do not misuse the service, attempt to access other families' data, or interfere 
 The app is provided "as is". It supports, and does not replace, proper teaching.
 
 ## Contact
-See the Support page: https://himekochen.github.io/quranfamily-legal/support.html
+See the Support page: https://quranfamily.app/support.html
 
 Apple's standard End User License Agreement also applies: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

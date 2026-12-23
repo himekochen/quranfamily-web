@@ -35,4 +35,4 @@ Parents can delete a child profile (which removes that child's recordings and da
 We will update this page if our practices change.
 
 ## Contact
-Open an issue on our Support page: https://himekochen.github.io/quranfamily-legal/support.html
+Open an issue on our Support page: https://quranfamily.app/support.html
