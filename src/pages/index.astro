@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { abs, href } from '../lib/site';
+const alternates = { en: 'en/', ar: 'ar/', xdefault: '' };
+---
+<Layout lang="en" path="" chooser alternates={alternates}
+  title="Quran Family: family Quran reading plans · خطط قراءة القرآن مع الأسرة"
+  description="Khatmah calculator and printable family Quran plans, in English and Arabic. حاسبة ختمة وخطط للطباعة لقراءة القرآن مع الأسرة بالعربية والإنجليزية."
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Quran Family', url: abs(''), inLanguage: ['en', 'ar'] }]}>
+  <section class="chooser">
+    <h1>Quran Family</h1>
+    <p class="lead">Read the Quran together as a family · اقرؤوا القرآن معًا كأسرة</p>
+    <div class="pick">
+      <a href={href('en/')} hreflang="en" lang="en">English</a>
+      <a href={href('ar/')} hreflang="ar" lang="ar">العربية</a>
+    </div>
+  </section>
+</Layout>

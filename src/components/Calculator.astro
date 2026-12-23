@@ -1,0 +1,48 @@
+---
+import { calc } from '../data/content';
+import type { Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const c = calc[lang];
+---
+<form id="calc" class="card no-print" novalidate data-labels={JSON.stringify(c)}>
+  <div class="fields">
+    <label>{c.start}<input type="date" name="start" required /></label>
+    <label>{c.end}<input type="date" name="end" required /></label>
+    <label>{c.khatmahs}<input type="number" name="n" min="1" max="30" step="1" value="1" inputmode="numeric" required /></label>
+  </div>
+  <button type="submit" class="btn">{c.calc}</button>
+  <p id="calc-error" class="error" role="alert" hidden></p>
+  <div id="calc-result" class="result" aria-live="polite" hidden>
+    <p class="big"><span id="r-ppd"></span> <span>{c.pagesPerDay}</span></p>
+    <p id="r-sum"></p>
+    <p id="r-exact" class="small"></p>
+    <p id="r-prayer"></p>
+  </div>
+</form>
+<script>
+  const form = document.getElementById('calc') as HTMLFormElement;
+  const L = JSON.parse(form.dataset.labels!);
+  const $ = (id: string) => document.getElementById(id)!;
+  const fmt = (n: number, d = 0) => n.toLocaleString('en-US', { maximumFractionDigits: d });
+  const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const err = $('calc-error'), res = $('calc-result');
+    err.hidden = true; res.hidden = true;
+    const f = new FormData(form);
+    const s = String(f.get('start') || ''), en = String(f.get('end') || ''), n = Number(f.get('n'));
+    const fail = (m: string) => { err.textContent = m; err.hidden = false; };
+    if (!s || !en) return fail(L.errDates);
+    if (!Number.isInteger(n) || n < 1 || n > 30) return fail(L.errCount);
+    const days = Math.round((day(en) - day(s)) / 86400000) + 1;
+    if (days < 1) return fail(L.errOrder);
+    const total = 604 * n;
+    const ppd = Math.ceil(total / days);
+    $('r-ppd').textContent = fmt(ppd);
+    $('r-sum').textContent = L.summary.replace('{total}', fmt(total)).replace('{days}', fmt(days));
+    $('r-exact').textContent = L.exact.replace('{n}', fmt(total / days, 1));
+    $('r-prayer').textContent = L.perPrayer.replace('{n}', fmt(Math.round((ppd / 5) * 10) / 10, 1));
+    res.hidden = false;
+    document.dispatchEvent(new CustomEvent('qf:calculator_used', { detail: { khatmahs: n, days } }));
+  });
+</script>

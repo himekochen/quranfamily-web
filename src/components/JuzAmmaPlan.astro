@@ -1,0 +1,38 @@
+---
+import { planUi, surahNames, lessonUnits } from '../data/content';
+import type { Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const u = planUi[lang];
+const label = (u0: [number, number, number]) => {
+  const [s, a, b] = u0; const nm = surahNames[s]; const name = lang === 'ar' ? nm.ar : nm.en;
+  const full = a === 1 && b === nm.n;
+  return lang === 'ar'
+    ? `${s}. ${name}${full ? '' : ` (${a}–${b})`}`
+    : `${s}. ${name}${full ? '' : ` (${u.verses} ${a}–${b})`}`;
+};
+type Row = { day: number; lesson: string; revise: string };
+const rows: Row[] = [];
+let li = 0, lastReview = 0, prev = '';
+const lessonDays: number[] = [];
+for (let day = 1; day <= 30; day++) {
+  if (day % 7 === 0) {
+    rows.push({ day, lesson: '—', revise: `${u.review}: ${lessonDays.filter((d) => d > lastReview).map((d) => d).length ? `${u.day} ${lessonDays.filter((d) => d > lastReview)[0]}–${lessonDays[lessonDays.length - 1]}` : ''}` });
+    lastReview = day; prev = '';
+  } else {
+    const unit = lessonUnits[li++];
+    const l = label(unit);
+    rows.push({ day, lesson: l, revise: prev ? `${prev}` : '—' });
+    prev = l; lessonDays.push(day);
+  }
+}
+---
+<div class="plan-actions no-print"><button class="btn" type="button" onclick="window.print()" data-track="print_click" data-plan="juz-amma">{u.print}</button></div>
+<table class="plan">
+  <thead><tr><th>{u.day}</th><th>{u.date}</th><th>{u.lesson}</th><th>{u.revise}</th><th class="tick">{u.child}</th><th class="tick">{u.parent}</th></tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr class={r.lesson === '—' ? 'review' : ''}><td>{r.day}</td><td class="blank"></td><td>{r.lesson}</td><td>{r.revise}</td>
+        <td class="tick"><span class="box"></span></td><td class="tick"><span class="box"></span></td></tr>
+    ))}
+  </tbody>
+</table>

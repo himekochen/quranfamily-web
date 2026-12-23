@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LANGS, PAGES, PAGE_KEYS, pagePath, href, abs, SITE_NAME, SUPPORT_EMAIL, type Lang } from '../../lib/site';
+import { home, pages, ui } from '../../data/content';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const h = home[lang];
+const alternates = { en: 'en/', ar: 'ar/', xdefault: '' };
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: abs(''), inLanguage: lang },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME, url: abs(''), logo: abs('favicon.svg') },
+];
+---
+<Layout lang={lang} path={`${lang}/`} title={h.title} description={h.description} alternates={alternates} jsonLd={jsonLd} current="home">
+  <h1>{h.h1}</h1>
+  <p class="lead">{h.intro}</p>
+  <div class="cards">
+    {h.cards.map((k) => (
+      <a class="card" href={href(pagePath(k, lang))}><h3>{pages[lang][k].nav}</h3><p>{pages[lang][k].description}</p></a>
+    ))}
+  </div>
+  <h2>{h.whyTitle}</h2>
+  <ul>{h.why.map((x) => <li>{x}</li>)}</ul>
+  <p class="small">{ui[lang].scholar}</p>
+</Layout>

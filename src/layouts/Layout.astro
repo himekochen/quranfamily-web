@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import { SITE_NAME, SUPPORT_EMAIL, href, abs, PAGE_KEYS, pagePath, type Lang, type PageKey } from '../lib/site';
+import { ui, pages, arabicBanner } from '../data/content';
+
+interface Props {
+  lang: Lang;
+  path: string; // site-relative path of this page
+  title: string;
+  description: string;
+  alternates?: { en: string; ar: string; xdefault: string };
+  jsonLd?: object[];
+  current?: PageKey | 'home';
+  chooser?: boolean;
+  legal?: boolean;
+}
+const { lang, path, title, description, alternates, jsonLd = [], current, chooser = false, legal = false } = Astro.props;
+const t = ui[lang];
+const dir = lang === 'ar' ? 'rtl' : 'ltr';
+const canonical = abs(path);
+const reportHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`${t.reportSubject}: ${canonical}`)}`;
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+const otherPath = alternates ? alternates[other] : null;
+const homePath = chooser ? '' : `${lang}/`;
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {alternates && (<>
+    <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
+    <link rel="alternate" hreflang="ar" href={abs(alternates.ar)} />
+    <link rel="alternate" hreflang="x-default" href={abs(alternates.xdefault)} />
+  </>)}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={lang === 'ar' ? 'ar_AE' : 'en_US'} />
+  <meta name="theme-color" content="#1f5c4a" />
+  <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+  {/* Google Search Console: add the verification meta tag here, or verify via DNS TXT (preferred). */}
+  {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="site-header no-print">
+    <div class="wrap bar">
+      <a class="brand" href={href(homePath)}><img src={href('favicon.svg')} alt="" width="28" height="28" /><span>{SITE_NAME}</span></a>
+      {!chooser && !legal && (
+        <nav aria-label="Main" class="nav">
+          {PAGE_KEYS.map((k) => (
+            <a href={href(pagePath(k, lang))} aria-current={current === k ? 'page' : undefined}>{pages[lang][k].nav}</a>
+          ))}
+        </nav>
+      )}
+      {otherPath !== null && (
+        <a class="langswitch" href={href(otherPath)} hreflang={other} lang={other} aria-label={t.otherLangAria} data-track="language_switch" data-to={other}>{t.otherLangLabel}</a>
+      )}
+    </div>
+  </header>
+
+  {lang === 'ar' && !chooser && !legal && (
+    <aside class="notice no-print" aria-label="ملاحظة">
+      <div class="wrap">
+        <p>{arabicBanner.text} <a href={reportHref} data-track="report_click" data-lang="ar">{arabicBanner.cta}</a></p>
+      </div>
+    </aside>
+  )}
+
+  <main id="main" class="wrap">
+    <slot />
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap">
+      {!chooser && !legal && <p class="soon">{t.soon}</p>}
+      <p>
+        <a href={href('privacy.html')}>{t.privacy}</a> ·
+        <a href={href('terms.html')}>{t.terms}</a> ·
+        <a href={href('support.html')}>{t.support}</a>
+        {!chooser && !legal && (<> · <a href={reportHref} data-track="report_click" data-lang={lang}>{t.report}</a></>)}
+      </p>
+      <p class="small">© {new Date().getFullYear()} {SITE_NAME}. {t.footerTag}</p>
+    </div>
+  </footer>
+  <script>import '../scripts/analytics.ts';</script>
+</body>
+</html>

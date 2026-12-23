@@ -1,0 +1,20 @@
+---
+import { planUi, juzStart } from '../data/content';
+import type { Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+const u = planUi[lang];
+const rows = juzStart.map((s, i) => ({ day: i + 1, from: s, to: (juzStart[i + 1] ?? 605) - 1 }));
+---
+<div class="plan-actions no-print"><button class="btn" type="button" onclick="window.print()" data-track="print_click" data-plan="family">{u.print}</button></div>
+<table class="plan">
+  <thead><tr>
+    <th>{u.day}</th><th>{u.date}</th><th>{u.juz}</th><th>{u.pages}</th>
+    <th class="tick">&nbsp;</th><th class="tick">&nbsp;</th><th class="tick">&nbsp;</th><th class="tick">&nbsp;</th>
+  </tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr><td>{r.day}</td><td class="blank"></td><td>{r.day}</td><td dir="ltr">{r.from}–{r.to}</td>
+        <td class="tick"><span class="box"></span></td><td class="tick"><span class="box"></span></td><td class="tick"><span class="box"></span></td><td class="tick"><span class="box"></span></td></tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,72 @@
+:root{--g:#1f5c4a;--g2:#2d7a63;--bg:#fbf8ef;--ink:#1d2a26;--mut:#5a6a64;--line:#d9d3c2;--card:#fff;--warn:#a33}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[lang="ar"] body{font-family:"Geeza Pro","Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.95}
+.wrap{max-inline-size:56rem;margin-inline:auto;padding-inline:1.1rem}
+a{color:var(--g)}a:hover{color:var(--g2)}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:.5rem;top:.5rem;background:#fff;padding:.4rem .7rem;z-index:9}
+.site-header{background:#fff;border-block-end:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;padding-block:.7rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;color:var(--g)}
+.nav{display:flex;flex-wrap:wrap;gap:.2rem .9rem;flex:1;font-size:.95rem}
+.nav a{text-decoration:none;color:var(--ink);padding-block:.2rem;border-block-end:2px solid transparent}
+.nav a[aria-current]{border-color:var(--g);font-weight:600}
+.langswitch{margin-inline-start:auto;border:1px solid var(--g);border-radius:2rem;padding:.2rem .9rem;text-decoration:none;font-weight:600}
+.notice{background:#eef5f1;border-block-end:1px solid #cfe0d8;font-size:.95rem}
+.notice p{margin:.55rem 0}
+main{padding-block:1.6rem 3rem;min-block-size:60vh}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:.3rem 0 .8rem;color:var(--g)}
+h2{font-size:1.35rem;margin:2rem 0 .5rem}
+.lead{font-size:1.1rem;color:var(--mut)}
+.crumbs{font-size:.88rem;color:var(--mut);margin:0}
+.crumbs a{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-block:1.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem}
+a.card{text-decoration:none;color:inherit;display:block}a.card:hover{border-color:var(--g)}
+.card h3{margin:0 0 .3rem;color:var(--g);font-size:1.1rem}.card p{margin:0;color:var(--mut);font-size:.95rem;line-height:1.6}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.9rem;margin-block-end:1rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+input{font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:.5rem;background:#fff}
+.btn{font:inherit;font-weight:600;background:var(--g);color:#fff;border:0;border-radius:.6rem;padding:.65rem 1.4rem;cursor:pointer}
+.btn:hover{background:var(--g2)}
+.error{color:var(--warn);font-weight:600}
+.result{margin-block-start:1rem;padding:1rem;background:#eef5f1;border-radius:.6rem}
+.result .big{font-size:1.6rem;font-weight:700;color:var(--g);margin:0}
+.result p{margin:.3rem 0}.small{font-size:.88rem;color:var(--mut)}
+.chooser{text-align:center;padding-block:3rem}
+.chooser .pick{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-block-start:1.5rem}
+.chooser .pick a{font-size:1.4rem;padding:.8rem 2.2rem;border:2px solid var(--g);border-radius:.9rem;text-decoration:none;font-weight:700;background:#fff}
+.site-footer{border-block-start:1px solid var(--line);padding-block:1.4rem;font-size:.92rem;color:var(--mut);background:#fff}
+.site-footer .soon{background:var(--bg);border-radius:.5rem;padding:.5rem .8rem;margin-block:0 .8rem}
+.plan{inline-size:100%;border-collapse:collapse;background:#fff;margin-block:1rem}
+.plan th,.plan td{border:1px solid #888;padding:.3rem .5rem;text-align:start;font-size:.92rem;line-height:1.3}
+.plan thead th{background:#e8efe9}
+.plan .tick{text-align:center;inline-size:3.2rem}
+.plan .blank{min-inline-size:5rem}
+.plan tr.review td{background:#f3efe2;font-style:italic}
+.box{display:inline-block;inline-size:.95rem;block-size:.95rem;border:1.5px solid #333;border-radius:2px;vertical-align:middle}
+.plan-actions{margin-block:1rem}
+details.faq{border-block-end:1px solid var(--line);padding-block:.6rem}
+details.faq summary{cursor:pointer;font-weight:600}
+@media (max-width:40rem){.langswitch{margin-inline-start:0}}
+@media print{
+  @page{size:A4;margin:12mm}
+  .no-print,.site-header,.site-footer,.notice,.skip{display:none!important}
+  html,body{background:#fff!important;color:#000}
+  body{font-size:11pt;line-height:1.35}
+  .wrap{max-inline-size:none;padding:0}main{padding:0;min-block-size:0}
+  h1{font-size:18pt;color:#000;margin:0 0 4pt}h2{font-size:13pt;margin:10pt 0 3pt;break-after:avoid}
+  .lead{color:#000;font-size:10pt;margin:0 0 6pt}
+  .crumbs{display:none}
+  .plan{margin:4pt 0;font-size:9.5pt}
+  .plan th,.plan td{border:1px solid #000;padding:2.2pt 4pt;font-size:9.5pt}
+  .plan thead th{background:#ddd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .plan tr{break-inside:avoid}
+  .plan tr.review td{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:#000;text-decoration:none}
+  .after-plan{break-before:avoid;font-size:9.5pt}
+  .after-plan ul,.after-plan ol{margin:2pt 0}
+  .faq-section{display:none}
+}
