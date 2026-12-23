@@ -1,7 +1,7 @@
 ---
 import { calc } from '../data/content';
 import type { Lang } from '../lib/site';
-const { lang } = Astro.props as { lang: Lang };
+const { lang, planHref, planText } = Astro.props as { lang: Lang; planHref: string; planText: string };
 const c = calc[lang];
 ---
 <form id="calc" class="card no-print" novalidate data-labels={JSON.stringify(c)}>
@@ -17,6 +17,7 @@ const c = calc[lang];
     <p id="r-sum"></p>
     <p id="r-exact" class="small"></p>
     <p id="r-prayer"></p>
+    <p><a href={planHref}>{planText}</a></p>
   </div>
 </form>
 <script>

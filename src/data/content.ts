@@ -19,6 +19,8 @@ export const ui = {
     scholar: 'Questions about rulings or religious practice are best put to your local scholar.',
     updated: 'Last updated',
     tanzilNote: '',
+    adjust: 'Need a different schedule? Adjust it with the Khatmah calculator.',
+    printPlan: 'Print a ready-made 30-day family plan',
   },
   ar: {
     langName: 'العربية', otherLangLabel: 'English', otherLangAria: 'قراءة هذه الصفحة بالإنجليزية',
@@ -31,6 +33,8 @@ export const ui = {
     scholar: 'وللأسئلة المتعلقة بالأحكام والعبادات، يُحسن الرجوع إلى أهل العلم في بلدكم.',
     updated: 'آخر تحديث',
     tanzilNote: '',
+    adjust: 'تحتاجون جدولًا مختلفًا؟ عدّلوه بحاسبة الختمة.',
+    printPlan: 'اطبعوا خطة ختمة الأسرة الجاهزة في 30 يومًا',
   },
 } as const;
 

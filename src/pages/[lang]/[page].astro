@@ -37,9 +37,14 @@ if (c.faq) {
   <p class="crumbs no-print"><a href={href(`${lang}/`)}>{homeName}</a> › {c.nav}</p>
   <h1>{c.h1}</h1>
   <p class="lead">{c.intro}</p>
-  {kind === 'calculator' && <Calculator lang={lang} />}
+  {kind.endsWith('plan') && <p class="no-print"><a href={href(pagePath('calculator', lang))}>{ui[lang].adjust}</a></p>}
+  {kind === 'calculator' && <Calculator lang={lang} planHref={href(pagePath('family-plan', lang))} planText={ui[lang].printPlan} />}
   {kind === 'family-plan' && <FamilyPlan lang={lang} />}
   {kind === 'juz-amma-plan' && <JuzAmmaPlan lang={lang} />}
   <div class={kind.endsWith('plan') ? 'after-plan' : ''}><Article c={c} /></div>
   <p class="small">{ui[lang].scholar}</p>
+  <nav class="related no-print" aria-label={ui[lang].related}>
+    <h2>{ui[lang].related}</h2>
+    <ul>{PAGE_KEYS.filter((k) => k !== key).map((k) => <li><a href={href(pagePath(k, lang))}>{pages[lang][k].nav}</a></li>)}</ul>
+  </nav>
 </Layout>
