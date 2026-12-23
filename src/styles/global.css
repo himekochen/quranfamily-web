@@ -66,8 +66,7 @@ details.faq summary{cursor:pointer;font-weight:600}
   .plan tr{break-inside:avoid}
   .plan tr.review td{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:#000;text-decoration:none}
-  .after-plan{break-before:avoid;font-size:9.5pt}
-  .after-plan ul,.after-plan ol{margin:2pt 0}
+  .after-plan{display:none!important}
   .faq-section{display:none}
 }
 .related ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;padding:0;list-style:none}
