@@ -44,6 +44,7 @@ const homePath = chooser ? '' : `${lang}/`;
   <meta property="og:locale" content={lang === 'ar' ? 'ar_AE' : 'en_US'} />
   <meta name="theme-color" content="#1f5c4a" />
   <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+  <meta name="msvalidate.01" content="778906D6D456E4C03CE4BF247BE9204D" />
   {/* Google Search Console: add the verification meta tag here, or verify via DNS TXT (preferred). */}
   {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
