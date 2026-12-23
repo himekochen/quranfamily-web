@@ -28,10 +28,10 @@ h1{{font-size:{ '84px' if lang=='ar' else '70px'};line-height:1.22;font-weight:7
 </defs>
 <rect width="1200" height="630" fill="url(#g)"/>
 <rect width="1200" height="630" fill="url(#p)" opacity=".28" mask="url(#m)"/>
-<!-- large thin-line eight-point star on the ornament side -->
-<g transform="translate({ '175' if side=='left' else '1025'} 315) scale(.72)" fill="none" stroke="#c9a95a" stroke-width="1.6" opacity=".55">
- <rect x="-150" y="-150" width="300" height="300"/><rect x="-150" y="-150" width="300" height="300" transform="rotate(45)"/>
- <circle r="95" stroke-opacity=".6"/><circle r="40"/>
+<!-- thin-line crescent on the ornament side, opening toward the text -->
+<g transform="translate({ '235' if side=='left' else '965'} 315) scale({ '1' if side=='left' else '-1'},1) scale(.82)" fill="none" stroke="#c9a95a" stroke-linejoin="round">
+ <path d="M 87.3 -122 A 150 150 0 1 0 87.3 122 A 125 125 0 1 1 87.3 -122 Z" stroke-width="1.8" opacity=".65"/>
+ <path d="M 100 -131 A 162 162 0 1 0 100 131" stroke-width="1" opacity=".4"/>
 </g>
 <!-- frame: outer thick, inner thin, corner notches -->
 <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#c9a95a" stroke-width="2.5"/>
