@@ -1,7 +1,7 @@
 // PostHog: loaded only when PUBLIC_POSTHOG_KEY is set at build time.
 // Cookie-free and minimal: no autocapture, no session replay, no person profiles, no storage.
 const key = import.meta.env.PUBLIC_POSTHOG_KEY as string | undefined;
-const host = (import.meta.env.PUBLIC_POSTHOG_HOST as string | undefined) || 'https://eu.i.posthog.com';
+const host = (import.meta.env.PUBLIC_POSTHOG_HOST as string | undefined) || 'https://us.i.posthog.com';
 
 if (key) {
   import('posthog-js').then(({ default: posthog }) => {
