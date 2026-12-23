@@ -32,9 +32,6 @@ if (key) {
       if (el) send(el.dataset.track!, el.dataset.to ? { to: el.dataset.to } : {});
     });
     // Calculator: dispatched by the calculator script on a successful calculation
-    document.addEventListener('qf:calculator_used', (e) => {
-      const d = (e as CustomEvent).detail || {};
-      send('calculator_used', { khatmahs: d.khatmahs, days: d.days });
-    });
+    document.addEventListener('qf:calculator_used', () => send('calculator_used'));
   });
 }

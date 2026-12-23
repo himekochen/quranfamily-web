@@ -43,6 +43,6 @@ const c = calc[lang];
     $('r-exact').textContent = L.exact.replace('{n}', fmt(total / days, 1));
     $('r-prayer').textContent = L.perPrayer.replace('{n}', fmt(Math.round((ppd / 5) * 10) / 10, 1));
     res.hidden = false;
-    document.dispatchEvent(new CustomEvent('qf:calculator_used', { detail: { khatmahs: n, days } }));
+    document.dispatchEvent(new CustomEvent('qf:calculator_used'));
   });
 </script>
