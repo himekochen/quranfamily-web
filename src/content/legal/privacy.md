@@ -1,6 +1,6 @@
 # Quran Family — Privacy Policy
 
-Last updated: 23 December 2026
+Last updated: 27 December 2026
 
 Quran Family ("the app") is a tool for parents and adults. Children use it only through a profile that a parent creates and approves. This policy explains what we collect and why.
 
@@ -26,7 +26,7 @@ Data is stored with our hosting provider, Supabase, in access-controlled storage
 The app is not directed to children as a standalone product and children do not create their own accounts. A parent controls the child's profile, consent for recordings, and all data.
 
 ## This website
-The quranfamily.app website does not collect personal data from children, and has no accounts, comments or forms. It does not use cookies or advertising. We use PostHog analytics in a cookie-free, minimal mode: nothing is stored on your device, no person profiles or session recordings are made, IP addresses are discarded, and only a few anonymous events are counted (use of the Khatmah calculator, clicks on the print button, clicks on the "report a mistake" link, and language switches). The dates and numbers you type into the calculator are processed only in your browser and are never sent to us. If you email us, we use your message only to reply.
+The quranfamily.app website does not collect personal data from children, and has no accounts, comments or forms. It does not use cookies or advertising. We use PostHog analytics in a cookie-free, minimal mode: nothing is stored on your device, no person profiles or session recordings are made, IP addresses are discarded, and only a few anonymous events are counted: page views, use of the Khatmah calculator, clicks on the print and WhatsApp share buttons, clicks on the "report a mistake" link, and language switches. For page views we also note which social platform a visit came from and the number of the post, but only when the link you followed carries that information and only for a short fixed list of values; we do not record the full address you visited, the page you came from, or any other part of the link. The dates and numbers you type into the calculator are processed only in your browser and are never sent to us. If you email us, we use your message only to reply.
 
 ## Your choices and deletion
 Parents can delete a child profile (which removes that child's recordings and data) or delete the whole account from within the app, which removes all family data and recordings and revokes the Sign in with Apple link. You can also ask us to delete data through the Support page.

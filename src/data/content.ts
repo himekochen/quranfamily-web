@@ -20,7 +20,8 @@ export const ui = {
     updated: 'Last updated',
     tanzilNote: '',
     adjust: 'Need a different schedule? Adjust it with the Khatmah calculator.',
-    printPlan: 'Print a ready-made 30-day family plan',
+    printPlan: 'Print your plan: ready-made 30-day family chart',
+    share: 'Share on WhatsApp', shareText: 'Quran Family: {t}',
   },
   ar: {
     langName: 'العربية', otherLangLabel: 'English', otherLangAria: 'قراءة هذه الصفحة بالإنجليزية',
@@ -34,7 +35,8 @@ export const ui = {
     updated: 'آخر تحديث',
     tanzilNote: '',
     adjust: 'تحتاجون جدولًا مختلفًا؟ عدّلوه بحاسبة الختمة.',
-    printPlan: 'اطبعوا خطة ختمة الأسرة الجاهزة في 30 يومًا',
+    printPlan: 'اطبعوا خطتكم: جدول ختمة الأسرة الجاهز في 30 يومًا',
+    share: 'مشاركة عبر واتساب', shareText: 'Quran Family: {t}',
   },
 } as const;
 
@@ -234,6 +236,11 @@ export const calc = {
     summary: '{total} pages in {days} days.', errOrder: 'The end date must be on or after the start date.',
     errDates: 'Please choose both dates.', errCount: 'Enter a whole number of Khatmahs from 1 to 30.',
     exact: 'Exactly {n} pages per day on average.',
+    ramadan: 'Ramadan: 30 days, one Khatmah', read: 'Pages already read (optional)', readHint: 'Leave at 0 if you are starting now.',
+    remaining: '{left} pages left in {days} days (already read: {read}).',
+    errRead: 'Enter a whole number of pages already read, 0 or more.',
+    errDone: 'Pages already read must be less than the total ({total}). That Khatmah is already complete.',
+    errStart: 'Choose a start date first, then use the 30-day preset.',
   },
   ar: {
     start: 'تاريخ البداية', end: 'تاريخ النهاية', khatmahs: 'عدد الختمات', calc: 'احسب',
@@ -241,6 +248,11 @@ export const calc = {
     summary: '{total} صفحة في {days} يومًا.', errOrder: 'يجب أن يكون تاريخ النهاية بعد تاريخ البداية أو مساويًا له.',
     errDates: 'يُرجى اختيار التاريخين.', errCount: 'أدخلوا عددًا صحيحًا للختمات من 1 إلى 30.',
     exact: 'المتوسط بالضبط {n} صفحة في اليوم.',
+    ramadan: 'رمضان: 30 يومًا، ختمة واحدة', read: 'عدد الصفحات المقروءة (اختياري)', readHint: 'اتركوه 0 إن كنتم تبدؤون الآن.',
+    remaining: 'بقي {left} صفحة في {days} يومًا (المقروء: {read}).',
+    errRead: 'أدخلوا عددًا صحيحًا للصفحات المقروءة، صفرًا أو أكثر.',
+    errDone: 'يجب أن يكون عدد الصفحات المقروءة أقل من المجموع ({total}). هذه الختمة مكتملة بالفعل.',
+    errStart: 'اختاروا تاريخ البداية أولًا ثم استخدموا خيار الثلاثين يومًا.',
   },
 };
 

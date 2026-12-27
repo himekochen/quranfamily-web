@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Calculator from '../../components/Calculator.astro';
 import FamilyPlan from '../../components/FamilyPlan.astro';
 import JuzAmmaPlan from '../../components/JuzAmmaPlan.astro';
+import Share from '../../components/Share.astro';
 import Article from '../../components/Article.astro';
 import { LANGS, PAGES, PAGE_KEYS, pagePath, href, abs, SITE_NAME, type Lang, type PageKey } from '../../lib/site';
 import { pages, ui } from '../../data/content';
@@ -41,6 +42,7 @@ if (c.faq) {
   {kind === 'calculator' && <Calculator lang={lang} planHref={href(pagePath('family-plan', lang))} planText={ui[lang].printPlan} />}
   {kind === 'family-plan' && <FamilyPlan lang={lang} />}
   {kind === 'juz-amma-plan' && <JuzAmmaPlan lang={lang} />}
+  {key !== 'about' && <Share lang={lang} path={path} title={c.h1} />}
   <div class={kind.endsWith('plan') ? 'after-plan' : ''}><Article c={c} /></div>
   <p class="small">{ui[lang].scholar}</p>
   <nav class="related no-print" aria-label={ui[lang].related}>

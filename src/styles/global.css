@@ -70,3 +70,10 @@ details.faq summary{cursor:pointer;font-weight:600}
   .faq-section{display:none}
 }
 .related ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;padding:0;list-style:none}
+
+.btn{display:inline-block;text-decoration:none}
+.btn-alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn-alt:hover{background:#eef5f1}
+.btn-wa{background:#1a7f4b}
+.share{margin-block:1rem}
+.fields small{display:block;font-weight:400;color:#555}

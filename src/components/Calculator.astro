@@ -9,7 +9,9 @@ const c = calc[lang];
     <label>{c.start}<input type="date" name="start" required /></label>
     <label>{c.end}<input type="date" name="end" required /></label>
     <label>{c.khatmahs}<input type="number" name="n" min="1" max="30" step="1" value="1" inputmode="numeric" required /></label>
+    <label>{c.read}<input type="number" name="read" min="0" step="1" value="0" inputmode="numeric" /><small>{c.readHint}</small></label>
   </div>
+  <p><button type="button" id="preset30" class="btn btn-alt">{c.ramadan}</button></p>
   <button type="submit" class="btn">{c.calc}</button>
   <p id="calc-error" class="error" role="alert" hidden></p>
   <div id="calc-result" class="result" aria-live="polite" hidden>
@@ -17,7 +19,7 @@ const c = calc[lang];
     <p id="r-sum"></p>
     <p id="r-exact" class="small"></p>
     <p id="r-prayer"></p>
-    <p><a href={planHref}>{planText}</a></p>
+    <p><a class="btn" href={planHref}>{planText}</a></p>
   </div>
 </form>
 <script>
@@ -26,6 +28,16 @@ const c = calc[lang];
   const $ = (id: string) => document.getElementById(id)!;
   const fmt = (n: number, d = 0) => n.toLocaleString('en-US', { maximumFractionDigits: d });
   const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+  document.getElementById('preset30')!.addEventListener('click', () => {
+    const el = form.elements as any;
+    const err = $('calc-error');
+    if (!el.start.value) { err.textContent = L.errStart; err.hidden = false; return; }
+    err.hidden = true;
+    el.end.value = iso(day(el.start.value) + 29 * 86400000);
+    el.n.value = 1;
+    form.requestSubmit();
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const err = $('calc-error'), res = $('calc-result');
@@ -37,11 +49,17 @@ const c = calc[lang];
     if (!Number.isInteger(n) || n < 1 || n > 30) return fail(L.errCount);
     const days = Math.round((day(en) - day(s)) / 86400000) + 1;
     if (days < 1) return fail(L.errOrder);
+    const read = Number(f.get('read') || 0);
     const total = 604 * n;
-    const ppd = Math.ceil(total / days);
+    if (!Number.isInteger(read) || read < 0) return fail(L.errRead);
+    if (read >= total) return fail(L.errDone.replace('{total}', fmt(total)));
+    const left = total - read;
+    const ppd = Math.ceil(left / days);
     $('r-ppd').textContent = fmt(ppd);
-    $('r-sum').textContent = L.summary.replace('{total}', fmt(total)).replace('{days}', fmt(days));
-    $('r-exact').textContent = L.exact.replace('{n}', fmt(total / days, 1));
+    $('r-sum').textContent = read > 0
+      ? L.remaining.replace('{left}', fmt(left)).replace('{days}', fmt(days)).replace('{read}', fmt(read))
+      : L.summary.replace('{total}', fmt(total)).replace('{days}', fmt(days));
+    $('r-exact').textContent = L.exact.replace('{n}', fmt(left / days, 1));
     $('r-prayer').textContent = L.perPrayer.replace('{n}', fmt(Math.round((ppd / 5) * 10) / 10, 1));
     res.hidden = false;
     document.dispatchEvent(new CustomEvent('qf:calculator_used'));

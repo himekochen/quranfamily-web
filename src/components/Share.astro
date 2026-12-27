@@ -1,0 +1,9 @@
+---
+import { ui } from '../data/content';
+import { abs } from '../lib/site';
+import type { Lang } from '../lib/site';
+const { lang, path, title } = Astro.props as { lang: Lang; path: string; title: string };
+const u = ui[lang];
+const text = `${u.shareText.replace('{t}', title)}\n${abs(path)}`;
+---
+<p class="share no-print"><a class="btn btn-wa" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" data-track="share_click" data-channel="whatsapp">{u.share}</a></p>
