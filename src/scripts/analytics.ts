@@ -3,8 +3,18 @@
 const key = import.meta.env.PUBLIC_POSTHOG_KEY as string | undefined;
 const host = (import.meta.env.PUBLIC_POSTHOG_HOST as string | undefined) || 'https://us.i.posthog.com';
 
+const CAMPAIGN_PARAMS = ['gclid','gad_source','gbraid','wbraid','fbclid','msclkid','ttclid','twclid','li_fat_id','mc_cid','igshid','dclid','epik','rdt_cid','irclid','_kx','$campaign','$gclid','$fbclid'];
+
 if (key) {
   import('posthog-js').then(({ default: posthog }) => {
+    // Source channel: only two allow-listed source fields are kept, anything else in the query string is ignored.
+    const SOURCES = ['tiktok', 'instagram', 'whatsapp', 'youtube', 'x', 'direct_share'];
+    const q = new URLSearchParams(location.search);
+    const src = (q.get('utm_source') || '').toLowerCase();
+    const content = (q.get('utm_content') || '').toLowerCase();
+    const attrib: Record<string, string> = {};
+    if (src) attrib.utm_source = SOURCES.includes(src) ? src : 'other';
+    if (content) attrib.utm_content = /^t(0[1-9]|10)$/.test(content) ? content : 'other';
     posthog.init(key, {
       api_host: host,
       persistence: 'memory',          // nothing written to cookies / localStorage / sessionStorage
@@ -22,26 +32,22 @@ if (key) {
       advanced_disable_flags: true,
       save_referrer: false,
       save_campaign_params: false,
-      // Privacy: never send the full URL (query string), the referrer or any other SDK-added URL field.
+      // Privacy: the SDK adds URL/referrer/campaign fields on its own. Drop all of them, then re-add only our two allow-listed values.
       before_send: (ev) => {
         if (!ev) return ev;
-        const p = ev.properties || (ev.properties = {});
+        const p = (ev.properties || (ev.properties = {})) as Record<string, unknown>;
+        for (const k of Object.keys(p)) {
+          if (k.startsWith('$session_entry_') || k.startsWith('$initial_') || k.startsWith('utm_') || CAMPAIGN_PARAMS.includes(k)
+            || k === '$referrer' || k === '$referring_domain' || k === '$set' || k === '$set_once' || k === '$unset') delete p[k];
+        }
         p.$current_url = location.origin + location.pathname;
-        for (const k of ['$referrer', '$referring_domain', '$initial_referrer', '$initial_referring_domain', '$initial_current_url', '$unset', '$set_once']) delete (p as any)[k];
+        Object.assign(p, attrib);
         return ev;
       },
     });
     const send = (name: string, props: Record<string, unknown> = {}) =>
       posthog.capture(name, { lang: document.documentElement.lang, path: location.pathname, ...props });
 
-    // Page view: only two allow-listed source fields are kept, anything else in the query string is ignored.
-    const SOURCES = ['tiktok', 'instagram', 'whatsapp', 'youtube', 'x', 'direct_share'];
-    const q = new URLSearchParams(location.search);
-    const src = (q.get('utm_source') || '').toLowerCase();
-    const content = (q.get('utm_content') || '').toLowerCase();
-    const attrib: Record<string, string> = {};
-    if (src) attrib.utm_source = SOURCES.includes(src) ? src : 'other';
-    if (content) attrib.utm_content = /^t(0[1-9]|10)$/.test(content) ? content : 'other';
     send('$pageview', attrib);
 
     // Delegated clicks: language_switch, report_click, print_click, share_click
