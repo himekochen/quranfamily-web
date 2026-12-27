@@ -53,9 +53,10 @@ if (key) {
     // Delegated clicks: language_switch, report_click, print_click, share_click
     document.addEventListener('click', (e) => {
       const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
-      if (el) send(el.dataset.track!, el.dataset.to ? { to: el.dataset.to } : {});
+      if (el) send(el.dataset.track!, { ...(el.dataset.to ? { to: el.dataset.to } : {}), ...(el.dataset.game ? { game: el.dataset.game } : {}) });
     });
     // Calculator: dispatched by the calculator script on a successful calculation
+    document.addEventListener('qf:game_complete', (e) => send('game_complete', { game: (e as CustomEvent).detail?.game }));
     document.addEventListener('qf:calculator_used', () => send('calculator_used'));
   });
 }

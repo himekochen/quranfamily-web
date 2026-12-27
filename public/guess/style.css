@@ -1,0 +1,51 @@
+@font-face{font-family:"Amiri Quran";src:url(fonts/AmiriQuran.ttf) format("truetype");font-display:swap}
+:root{--g:#1f5c4a;--g2:#2d7a63;--bg:#fbf8ef;--ink:#1d2a26;--mut:#5a6a64;--line:#d9d3c2;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[lang="ar"] body{font-family:"Geeza Pro","Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{max-inline-size:40rem;margin-inline:auto;padding-inline:1.1rem}
+a{color:var(--g)}
+.site-header{background:#fff;border-block-end:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;padding-block:.7rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;color:var(--g)}
+.langswitch{margin-inline-start:auto;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:2rem;padding:.2rem .9rem;font:inherit;font-weight:600;cursor:pointer}
+main{padding-block:1.4rem 2.5rem;min-block-size:60vh}
+h1{font-size:1.6rem;margin:.2rem 0 .6rem;color:var(--g)}
+.muted{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem}
+.verse{font-family:"Amiri Quran","Geeza Pro",serif;font-size:1.9rem;line-height:2.3;text-align:center;direction:rtl;margin:.3rem 0;min-block-size:5rem}
+.progress{display:flex;justify-content:space-between;font-size:.95rem;color:var(--mut);margin-bottom:.5rem}
+button.btn{font:inherit;font-weight:600;border-radius:.8rem;border:1px solid var(--g);background:var(--g);color:#fff;padding:.6rem 1.2rem;cursor:pointer;min-block-size:2.75rem}
+button.btn.alt{background:#fff;color:var(--g)}
+button.btn:disabled{opacity:.45;cursor:default}
+a.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:.8rem;border:1px solid var(--g);color:var(--g);background:#fff;padding:.6rem 1.2rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.8rem 0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.choice{font:inherit;background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:.5rem .3rem;cursor:pointer;min-block-size:3.4rem;color:var(--ink)}
+.choice .a{display:block;font-family:"Amiri Quran","Geeza Pro",serif;font-size:1.25rem;line-height:1.5}
+.choice .t{display:block;font-size:.75rem;color:var(--mut);line-height:1.2}
+.choice:hover:not(:disabled){border-color:var(--g)}
+.choice:disabled{opacity:.4;cursor:default}
+.choice.right{background:#eef5f1;border-color:var(--g);opacity:1}
+.msg{text-align:center;min-block-size:1.8rem;margin:.4rem 0;color:var(--mut)}
+.answer h2{margin:.2rem 0;font-size:1.3rem;color:var(--g)}
+.answer .sname{font-family:"Amiri Quran","Geeza Pro",serif;font-size:1.5rem}
+.trans{direction:ltr;text-align:start;margin:.6rem 0 0;font-size:1rem}
+.big{font-size:3rem;font-weight:700;color:var(--g);text-align:center;margin:.2rem 0;line-height:1.2}
+.center{text-align:center}
+.site-footer{border-block-start:1px solid var(--line);padding-block:1rem 2rem;font-size:.9rem}
+.small{font-size:.82rem;color:var(--mut)}
+.site-footer p{margin:.4rem 0}
+.choice:focus-visible,.btn:focus-visible,.langswitch:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.verse{transition:opacity .2s}}
+.slider{inline-size:100%;margin-block:.6rem;accent-color:var(--g)}
+.track{position:relative;block-size:.6rem;background:var(--line);border-radius:1rem;margin:1rem .6rem}
+.track .m{position:absolute;top:-.35rem;inline-size:1.3rem;block-size:1.3rem;border-radius:50%;margin-inline-start:-.65rem;border:2px solid #fff}
+.track .g{background:#c9a24b}.track .t{background:var(--g)}
+.qtext{font-size:1.2rem;text-align:center;margin:.6rem 0}
+.opts{display:grid;gap:.5rem;margin:.6rem 0}
+.opt{font:inherit;background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:.4rem .7rem;cursor:pointer;color:var(--ink);text-align:center;min-block-size:3rem}
+.opt:hover:not(:disabled){border-color:var(--g)}.opt:disabled{opacity:.4;cursor:default}.opt.right{background:#eef5f1;border-color:var(--g);opacity:1}
+.verse.sm{font-size:1.35rem;line-height:2;min-block-size:0;margin:0}
+.seq{list-style:decimal;padding-inline-start:1.5rem;margin:.4rem 0}.seq li{margin:.3rem 0}
+#credits{unicode-bidi:isolate}html[dir=rtl] #credits{direction:ltr;text-align:right}
